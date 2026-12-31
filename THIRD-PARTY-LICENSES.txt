@@ -4500,7 +4500,7 @@ SOFTWARE.
 
 --------------------------------------------------------------------------------
 MIT License — MIT
-  markitdown-desktop 0.1.0
+  markitdown-desktop 0.1.1
 
 MIT License
 

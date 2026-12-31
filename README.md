@@ -12,7 +12,7 @@ Get the archive for your system from [GitHub Releases](https://github.com/raindo
 | macOS 12+ | Extract the `macos-arm64.zip` build for Apple Silicon or `macos-x64.zip` for Intel, then open **MarkItDown Desktop.app**. The app is ad hoc signed, not notarized. macOS may require approval under **System Settings → Privacy & Security**. |
 | Linux x64 or ARM64 | Use the matching `.flatpak` for broad distro compatibility, or extract the matching `.tar.gz` and run `./markitdown-desktop`. |
 
-The Linux archive targets glibc 2.35 or later and needs a graphical X11 or Wayland session, OpenGL drivers, and an XDG desktop portal with a file chooser backend (or `zenity`) for the native file dialogs. For a musl distro or an older glibc, use Flatpak if the distro supports it. A headless Linux installation cannot run the GUI.
+The Linux archive targets glibc 2.35 or later and needs a graphical X11 or Wayland session, OpenGL drivers, libxkbcommon (including libxkbcommon-x11 for X11), and an XDG desktop portal with a file chooser backend (or `zenity`) for the native file dialogs. For a musl distro or an older glibc, use Flatpak if the distro supports it. A headless Linux installation cannot run the GUI.
 
 To install the x64 Flatpak, download it first and run (substitute `arm64` on ARM64):
 

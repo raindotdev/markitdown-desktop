@@ -35,12 +35,14 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak xvfb xauth libegl1 libgl1 libgl1-mesa-dri libxkbcommon0
-      - name: Check formatting, lint, and conversion tests
+          sudo apt-get install -y flatpak xvfb xauth libegl1 libgl1 libgl1-mesa-dri libxkbcommon0 libxkbcommon-x11-0
+      - name: Check formatting and lint
+        if: matrix.platform == 'linux' && matrix.arch == 'x64'
         run: |
           cargo +1.101.0 fmt --all -- --check
-          cargo +1.101.0 clippy --locked --all-targets -- -D warnings
-          cargo +1.101.0 test --locked
+          cargo +1.101.0 clippy --release --locked --all-targets -- -D warnings
+      - name: Test conversion in release mode
+        run: cargo +1.101.0 test --release --locked
       - name: Build release binary
         run: cargo +1.101.0 build --release --locked
       - name: Start the Linux GUI on X11
