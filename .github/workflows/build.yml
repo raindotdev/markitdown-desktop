@@ -1,0 +1,93 @@
+name: Build desktop downloads
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.platform }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux, arch: x64, runner: ubuntu-22.04 }
+          - { platform: linux, arch: arm64, runner: ubuntu-22.04-arm }
+          - { platform: macos, arch: x64, runner: macos-15-intel }
+          - { platform: macos, arch: arm64, runner: macos-15 }
+          - { platform: windows, arch: x64, runner: windows-2025 }
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt,clippy
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak xvfb xauth libegl1 libgl1 libgl1-mesa-dri libxkbcommon0
+      - name: Check formatting, lint, and conversion tests
+        run: |
+          cargo +1.101.0 fmt --all -- --check
+          cargo +1.101.0 clippy --locked --all-targets -- -D warnings
+          cargo +1.101.0 test --locked
+      - name: Build release binary
+        run: cargo +1.101.0 build --release --locked
+      - name: Start the Linux GUI on X11
+        if: runner.os == 'Linux'
+        run: |
+          result=0
+          xvfb-run -a timeout 8s target/release/markitdown-desktop tests/fixtures/sample.pdf || result=$?
+          test "$result" -eq 124
+      - name: Verify tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          version=$(awk -F'"' '/^version = / {print $2; exit}' Cargo.toml)
+          test "$GITHUB_REF_NAME" = "v$version"
+      - name: Package Linux and macOS
+        if: runner.os != 'Windows'
+        run: |
+          version=$(awk -F'"' '/^version = / {print $2; exit}' Cargo.toml)
+          bash packaging/package-unix.sh target/release/markitdown-desktop '${{ matrix.platform }}' '${{ matrix.arch }}' "$version"
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist
+          Compress-Archive -Path target/release/markitdown-desktop.exe, README.md, LICENSE, THIRD-PARTY-LICENSES.txt -DestinationPath dist/markitdown-desktop-windows-x64.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish assets and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -- * > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "MarkItDown Desktop $GITHUB_REF_NAME" ./*

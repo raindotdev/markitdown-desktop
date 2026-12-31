@@ -1,0 +1,10 @@
+[Application]
+name=io.github.raindotdev.MarkItDownDesktop
+runtime=org.freedesktop.Platform/${FLATPAK_ARCH}/25.08
+sdk=org.freedesktop.Sdk/${FLATPAK_ARCH}/25.08
+command=markitdown-desktop
+
+[Context]
+shared=ipc;
+sockets=wayland;fallback-x11;
+devices=dri;

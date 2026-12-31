@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MarkItDown Desktop
+Comment=Convert local documents to Markdown
+Exec=markitdown-desktop
+Icon=io.github.raindotdev.MarkItDownDesktop
+Terminal=false
+Categories=Utility;TextTools;
