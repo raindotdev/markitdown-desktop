@@ -2,7 +2,7 @@
 
 Convert PDFs, Office documents and saved web pages to Markdown on Linux, macOS and Windows. Preview the result, inspect the Markdown source, then copy or save it. The desktop app processes files locally without an account, Python or Office.
 
-[Download v0.1.2](https://github.com/raindotdev/markitdown-desktop/releases/tag/markdwn-v0.1.2) · [Install](#install-the-native-preview) · [Build from source](#build-from-source) · [Report a bug](https://github.com/raindotdev/markitdown-desktop/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+[Website](https://markdwn-amber.vercel.app/) · [Download for your system](https://markdwn-amber.vercel.app/#downloads) · [Install](#install-the-native-preview) · [Build from source](#build-from-source) · [Report a bug](https://github.com/raindotdev/markitdown-desktop/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="website/dark.png">
