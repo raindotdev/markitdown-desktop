@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 380" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#98c9e8"/><stop offset="1" stop-color="#c9e8f9"/></linearGradient>
+    <linearGradient id="ridge" x2="0.92" y2="0.1"><stop stop-color="#4088bd"/><stop offset="1" stop-color="#8bcfda"/></linearGradient>
+    <linearGradient id="rock" x2="0.86" y2="0.4"><stop stop-color="#1661a6"/><stop offset="1" stop-color="#369bb7"/></linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="M0 146 95 247 198 235 288 282 445 254 529 270 756 103 794 123 862 58 1043 235 1140 174 1207 217 1357 95 1428 158 1552 51 1600 99V380H0Z"/>
+  <path fill="#f8fdff" d="m529 270 227-167 38 20 68-65 107 104-99-64 13 40-43-21-61 70-9-36-18 13 4-40ZM1428 158l124-107 48 48v40l-48-63-4 47-14-22Z"/>
+  <path fill="#aad9ed" d="m756 103-27 95 41-47 9 36 15-64ZM862 58l-56 136 34-77 43 21-13-40 99 64Z"/>
+  <path fill="url(#ridge)" d="M0 194 135 294 207 288 345 347 516 318 577 326 719 219 900 243 1063 152 1205 269 1282 237 1350 249 1497 144 1600 225V380H0Z"/>
+  <path fill="#8fc5df" d="M516 318 719 219 670 297 577 326ZM1497 144l-54 100 76-53 81 34Z"/>
+  <path fill="#4e99bf" d="m0 194 95 102 112-8-72 6ZM1063 152l-34 166 176-49Z"/>
+  <path fill="url(#rock)" d="M0 265 122 314 196 316 375 370 579 363 718 304 884 361 1048 295 1252 336 1408 270 1470 265 1600 170V380H0Z"/>
+  <path fill="#2774ad" d="M0 265 120 350 277 380H0ZM1600 170l-95 136-178 74h273Z"/>
+  <path fill="#175a94" d="M0 334 189 380H0ZM1600 283l-112 43-121 54h233Z"/>
+</svg>

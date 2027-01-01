@@ -1,0 +1,10 @@
+**/*
+!vercel.json
+!website
+!website/**
+!desktop
+!desktop/src
+!desktop/src/assets
+!desktop/src/assets/*.svg
+!desktop/src-tauri
+!desktop/src-tauri/tauri.conf.json

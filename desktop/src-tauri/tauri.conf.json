@@ -17,6 +17,11 @@
   },
   "bundle": {
     "active": true,
+    "publisher": "raindotdev",
+    "homepage": "https://github.com/raindotdev/markitdown-desktop",
+    "category": "Productivity",
+    "shortDescription": "Convert documents to Markdown offline",
+    "longDescription": "Convert PDFs, office documents, and web pages to Markdown. Preview the result, inspect its source, and copy or save it without uploading your files.",
     "icon": ["icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
     "macOS": { "minimumSystemVersion": "12.0" },
     "windows": { "webviewInstallMode": { "type": "offlineInstaller", "silent": true } }

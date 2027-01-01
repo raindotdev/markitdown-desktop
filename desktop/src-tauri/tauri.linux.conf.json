@@ -1,0 +1,9 @@
+{
+  "mainBinaryName": "markdwn",
+  "bundle": {
+    "linux": {
+      "deb": { "section": "utils" },
+      "rpm": { "depends": ["webkit2gtk4.1", "gtk3"] }
+    }
+  }
+}

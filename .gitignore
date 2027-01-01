@@ -1,5 +1,7 @@
 /target/
 /dist/
+/.vercel/
+.env*.local
 /desktop/dist/
 /desktop/node_modules/
 /desktop/src-tauri/gen/

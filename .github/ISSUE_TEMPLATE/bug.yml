@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a conversion, installer, or interface problem.
+body:
+  - type: markdown
+    attributes:
+      value: Please remove personal data, credentials, and private documents. Use a synthetic example when possible.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and system
+      placeholder: markdwn 0.1.2, Fedora 43, x64, portable archive
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the input file type and how you opened it.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include the exact error message if there was one.
+    validations:
+      required: true
