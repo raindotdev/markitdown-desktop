@@ -4,7 +4,7 @@ set -eu
 fail() { printf 'markdwn: %s\n' "$*" >&2; exit 1; }
 
 main() {
-    version=0.1.1
+    version=0.1.2
     base="https://github.com/raindotdev/markitdown-desktop/releases/download/markdwn-v$version"
     case "$(uname -s)" in
         Linux) platform=linux; extension=tar.gz; hash=sha256sum ;;

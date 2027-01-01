@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$version = '0.1.1'
+$version = '0.1.2'
 $base = "https://github.com/raindotdev/markitdown-desktop/releases/download/markdwn-v$version"
 $machine = $env:PROCESSOR_ARCHITEW6432
 if (-not $machine) { $machine = $env:PROCESSOR_ARCHITECTURE }

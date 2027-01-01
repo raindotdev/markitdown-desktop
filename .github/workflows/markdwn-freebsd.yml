@@ -23,7 +23,7 @@ jobs:
       - name: Build and smoke test in FreeBSD
         uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1
         with:
-          release: '15.0'
+          release: '15.1'
           mem: 10240
           prepare: pkg install -y rust pkgconf webkit2-gtk_41 xorg-vfbserver xwininfo mesa-dri dbus
           run: |

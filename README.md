@@ -57,7 +57,7 @@ Run `python3 integrations/pi/smoke.py` after building `mdd` to verify the handof
 
 ### Install the native preview
 
-The commands below are for the `markdwn-v0.1.1` preview **once it is published**. The existing MarkItDown Desktop downloads above are separate.
+The commands below install the [markdwn preview](https://github.com/raindotdev/markitdown-desktop/releases/tag/markdwn-v0.1.2) once its release is published. The existing MarkItDown Desktop downloads above are separate.
 
 **Linux and macOS** (Intel/AMD or ARM64):
 
