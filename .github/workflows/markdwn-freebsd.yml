@@ -1,0 +1,54 @@
+name: Check markdwn on FreeBSD (experimental)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freebsd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Build portable frontend assets
+        working-directory: desktop
+        run: npm ci && npm run build && rm -rf node_modules
+      - name: Build and smoke test in FreeBSD
+        uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1
+        with:
+          release: '15.0'
+          mem: 10240
+          prepare: pkg install -y rust pkgconf webkit2-gtk_41 xorg-vfbserver xwininfo mesa-dri dbus
+          run: |
+            rustc --version
+            pkgconf --atleast-version=2.40 webkit2gtk-4.1
+            cargo build --manifest-path desktop/src-tauri/Cargo.toml --release --locked --features tauri/custom-protocol -j 4
+            export DISPLAY=:99 WEBKIT_DISABLE_DMABUF_RENDERER=1
+            Xvfb "$DISPLAY" -screen 0 1100x720x24 &
+            xvfb=$!
+            sleep 2
+            dbus-run-session desktop/src-tauri/target/release/markitdown-studio &
+            app=$!
+            trap 'kill "$app" "$xvfb" 2>/dev/null || true' EXIT
+            for second in $(seq 1 20); do
+              if xwininfo -root -tree | grep -Eq '"markdwn".* [0-9]{3,}x[0-9]{3,}[+-]'; then
+                mkdir -p dist/markdwn-freebsd
+                cp desktop/src-tauri/target/release/markitdown-studio dist/markdwn-freebsd/markdwn
+                exit 0
+              fi
+              sleep 1
+            done
+            echo 'markdwn did not open an X11 window' >&2
+            exit 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: markdwn-freebsd-amd64-experimental
+          path: dist/markdwn-freebsd/markdwn
+          if-no-files-found: error

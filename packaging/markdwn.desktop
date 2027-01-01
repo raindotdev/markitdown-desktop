@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=markdwn
+Comment=Convert documents to Markdown
+Exec=/bin/sh -c "exec ~/.local/bin/markdwn"
+Icon=markdwn
+Terminal=false
+Categories=Office;

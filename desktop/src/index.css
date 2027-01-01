@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-chrome: var(--chrome);
+  --color-selection: var(--selection);
+  --color-accent-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #eff0f1;
+  --foreground: #232629;
+  --card: #fcfcfc;
+  --chrome: #e6e8ea;
+  --primary: #17658f;
+  --primary-foreground: #fff;
+  --secondary: #e5e8eb;
+  --accent: #dceaf2;
+  --selection: #cce7f7;
+  --muted: #e9ebed;
+  --muted-foreground: #4e5a64;
+  --border: #bfc5cb;
+  --destructive: #9c1c22;
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #202326;
+    --foreground: #eff0f1;
+    --card: #25292d;
+    --chrome: #2b2f34;
+    --primary: #56b9ec;
+    --primary-foreground: #152530;
+    --secondary: #323840;
+    --accent: #304653;
+    --selection: #284963;
+    --muted: #30353a;
+    --muted-foreground: #bec9d1;
+    --border: #464e55;
+    --destructive: #ff9c9d;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+}
+
+body { margin: 0; background: var(--background); color: var(--foreground); }
+button:not(:disabled) { cursor: pointer; }
+
+.document { line-height: 1.7; overflow-wrap: anywhere; }
+.document :is(h1, h2, h3, h4) { margin-block: 1.25em 0.35em; font-weight: 650; line-height: 1.25; }
+.document h1 { font-size: 2rem; }
+.document h2 { font-size: 1.45rem; }
+.document h3 { font-size: 1.2rem; }
+.document :is(p, ul, ol, blockquote, pre, table) { margin-block: 0.9em; }
+.document ul { list-style: disc; padding-inline-start: 1.5em; }
+.document ol { list-style: decimal; padding-inline-start: 1.5em; }
+.document blockquote { border-inline-start: 2px solid var(--border); padding-inline-start: 1em; color: var(--muted-foreground); }
+.document :is(pre, :not(pre) > code) { background: var(--muted); border-radius: 0.4rem; padding: 0.1em 0.35em; }
+.document pre { overflow-x: auto; padding: 0.9em; }
+.document :is(td, th) { border: 1px solid var(--border); padding: 0.3em 0.55em; }
+.document hr { border-color: var(--border); }
+.document > :first-child { margin-top: 0; }

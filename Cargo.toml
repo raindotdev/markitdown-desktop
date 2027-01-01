@@ -6,11 +6,21 @@ rust-version = "1.95"
 license = "MIT"
 description = "Offline, cross-platform document-to-Markdown desktop app"
 repository = "https://github.com/raindotdev/markitdown-desktop"
+default-run = "markitdown-desktop"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe", "dep:rfd"]
+
+[[bin]]
+name = "markitdown-desktop"
+path = "src/main.rs"
+required-features = ["desktop"]
 
 [dependencies]
-eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "wayland", "x11"] }
+eframe = { version = "0.38.1", default-features = false, optional = true, features = ["accesskit", "clipboard", "default_fonts", "glow", "wayland", "x11"] }
 markitdown-core = { version = "0.2.5", default-features = false }
-rfd = "0.18.0"
+rfd = { version = "0.18.0", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
