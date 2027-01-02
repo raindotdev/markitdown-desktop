@@ -1,0 +1,3 @@
+-keep class io.github.raindotdev.MarkItDownStudio.DocumentsPlugin { *; }
+-keep class io.github.raindotdev.MarkItDownStudio.StageArgs { *; }
+-keep class io.github.raindotdev.MarkItDownStudio.SaveArgs { *; }

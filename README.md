@@ -68,6 +68,8 @@ npm ci
 npm run tauri dev
 ```
 
+To build and sideload the Android app, see the [Android build instructions](docs/android.md).
+
 The desktop app uses Tauri, React and shadcn/ui. Its light and dark palettes follow the system color preference. The layout takes cues from the [KDE Human Interface Guidelines](https://develop.kde.org/hig/); it does not load the active Plasma theme.
 
 ## Contributing

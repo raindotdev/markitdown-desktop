@@ -1,6 +1,15 @@
+export function isAndroid({ userAgent, userAgentData }) {
+  return userAgentData?.platform === "Android" || /Android/i.test(userAgent);
+}
+
+export function androidPackage(assets) {
+  const name = "markdwn-android-universal.apk";
+  return assets.includes(name) ? name : null;
+}
+
 export function desktopOS({ userAgent, userAgentData, platform, maxTouchPoints }) {
   const system = `${userAgentData?.platform ?? ""} ${platform}`;
-  if (userAgentData?.mobile || /Android|iPhone|iPad|iPod|CrOS|Windows Phone/i.test(userAgent)) return null;
+  if (isAndroid({ userAgent, userAgentData }) || userAgentData?.mobile || /iPhone|iPad|iPod|CrOS|Windows Phone/i.test(userAgent)) return null;
   if (/Mac/i.test(system) && maxTouchPoints > 1) return null;
   if (/BSD|DragonFly/i.test(system)) return "bsd";
   if (/Windows NT/i.test(userAgent)) return "windows";

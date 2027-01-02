@@ -4,6 +4,7 @@
 .env*.local
 /desktop/dist/
 /desktop/node_modules/
-/desktop/src-tauri/gen/
+/desktop/src-tauri/gen/*
+!/desktop/src-tauri/gen/android/
 /desktop/src-tauri/target/
 .DS_Store
