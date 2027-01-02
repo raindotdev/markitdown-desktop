@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "android-app": false
+    }
+  },
   "framework": null,
   "installCommand": "",
   "buildCommand": "node website/build.mjs",

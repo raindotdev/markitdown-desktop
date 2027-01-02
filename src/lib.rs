@@ -6,7 +6,7 @@ use std::{
 };
 
 const MIB: u64 = 1024 * 1024;
-const INPUT_LIMIT: u64 = 128 * MIB;
+pub const INPUT_LIMIT: u64 = 128 * MIB;
 
 #[derive(Debug)]
 pub enum ConversionError {
@@ -41,19 +41,24 @@ pub fn convert_file(path: &Path) -> Result<String, ConversionError> {
     if metadata.len() > INPUT_LIMIT {
         return Err(ConversionError::TooLarge);
     }
+    convert_reader(fs::File::open(path).map_err(ConversionError::Read)?, path)
+}
+
+pub fn convert_reader(reader: impl Read, name: &Path) -> Result<String, ConversionError> {
     let mut data = Vec::new();
-    fs::File::open(path)
-        .and_then(|file| file.take(INPUT_LIMIT + 1).read_to_end(&mut data))
+    reader
+        .take(INPUT_LIMIT + 1)
+        .read_to_end(&mut data)
         .map_err(ConversionError::Read)?;
     if data.len() as u64 > INPUT_LIMIT {
         return Err(ConversionError::TooLarge);
     }
 
     let info = StreamInfo {
-        extension: path
+        extension: name
             .extension()
             .map(|ext| format!(".{}", ext.to_string_lossy().to_ascii_lowercase())),
-        filename: path
+        filename: name
             .file_name()
             .map(|name| name.to_string_lossy().into_owned()),
         ..StreamInfo::default()

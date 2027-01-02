@@ -1902,6 +1902,8 @@ name = "markitdown-studio"
 version = "0.1.2"
 dependencies = [
  "markitdown-desktop",
+ "serde",
+ "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-clipboard-manager",

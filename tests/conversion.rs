@@ -1,4 +1,4 @@
-use markitdown_desktop::{ConversionError, convert_file, save_markdown};
+use markitdown_desktop::{ConversionError, convert_file, convert_reader, save_markdown};
 use std::{fs, path::Path};
 
 #[test]
@@ -14,6 +14,19 @@ fn converts_real_documents() {
     ] {
         let markdown = convert_file(&fixtures.join(file)).unwrap_or_else(|e| panic!("{file}: {e}"));
         assert!(markdown.contains(expected), "{file}: {markdown:?}");
+    }
+}
+
+#[test]
+fn converts_a_document_stream_with_its_display_name() {
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    for name in ["sample.docx", "sample.csv", "sample.html"] {
+        let path = fixtures.join(name);
+        let stream = fs::File::open(&path).unwrap();
+        assert_eq!(
+            convert_reader(stream, Path::new(name)).unwrap(),
+            convert_file(&path).unwrap()
+        );
     }
 }
 

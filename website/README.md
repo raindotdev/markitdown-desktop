@@ -15,7 +15,7 @@ Open <http://127.0.0.1:4295>. The build reads the version from [Tauri's configur
 
 ## Check platform selection
 
-Run `node --test website/platform.test.mjs`. The main button uses browser platform and architecture hints to select a published download. If the browser hides the processor, the button opens the picker. A manual selection takes precedence over late browser hints. No device information is sent to a detection service.
+Run `node --test website/platform.test.mjs`. The main button uses browser platform and architecture hints to select a published download. If the browser hides the processor, the button opens the picker. A manual selection takes precedence over late browser hints. The Android option appears only when the manifest has `markdwn-android-universal.apk` with a SHA-256 sidecar. It does not depend on desktop architecture hints. No device information is sent to a detection service.
 
 ## Test local packages
 

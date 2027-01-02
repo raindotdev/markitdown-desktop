@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "android",
+  "description": "Copy converted Markdown from the Android app.",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": ["core:default", "clipboard-manager:allow-write-text"]
+}

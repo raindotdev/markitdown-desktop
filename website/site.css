@@ -89,6 +89,9 @@ footer .wrap,
   display: flex;
   align-items: center;
 }
+.controls button[hidden] {
+  display: none;
+}
 nav {
   height: 74px;
   gap: 34px;
@@ -442,6 +445,7 @@ footer img {
   }
   .controls > div {
     gap: 0;
+    flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
     border-bottom: 1px solid var(--line);

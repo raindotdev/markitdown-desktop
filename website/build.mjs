@@ -17,7 +17,7 @@ async function publishedFiles() {
   if (!response.ok) throw Error(`GitHub release ${tag}: HTTP ${response.status}`);
   const release = await response.json();
   if (release.draft || release.tag_name !== tag) throw Error(`Expected public release ${tag}`);
-  return release.assets.filter((file) => file.state === "uploaded").map((file) => file.name);
+  return release.assets.filter((file) => file.state === "uploaded" && file.size > 0).map((file) => file.name);
 }
 
 const files = local ? readdirSync(packages) : await publishedFiles();

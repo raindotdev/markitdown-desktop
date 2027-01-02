@@ -1,4 +1,4 @@
-import { desktopOS, processor } from "./platform.mjs";
+import { androidPackage, desktopOS, isAndroid, processor } from "./platform.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $("dialog");
@@ -33,6 +33,8 @@ const formats = {
   ],
   bsd: [],
 };
+const apk = androidPackage(release.assets);
+$('[data-os="android"]').hidden = !apk;
 const requirements = {
   linux:
     "Use a graphical session on a 64-bit Linux distribution. The archive needs WebKitGTK 4.1 and glibc 2.35 or newer. Packages are unsigned.",
@@ -40,9 +42,10 @@ const requirements = {
     "Requires macOS 12 or newer. Choose ARM64 for Apple Silicon or x64 for Intel. This preview is not notarized.",
   windows: "Choose x64 for most PCs, or ARM64 for Windows on Arm. These preview builds are not code-signed.",
   bsd: "BSD builds are experimental. There is no supported installer yet.",
+  android: "Requires Android 7.0 or newer and a 64-bit ARM or x86 device. Open the APK to install it.",
 };
-const os = desktopOS(navigator);
-const systems = { linux: "Linux", macos: "macOS", windows: "Windows" };
+const os = apk && isAndroid(navigator) ? "android" : desktopOS(navigator);
+const systems = { linux: "Linux", macos: "macOS", windows: "Windows", android: "Android" };
 let manual = false;
 const arch = $("#arch");
 const version = $("#release");
@@ -53,11 +56,14 @@ function choose(platform, direct = true) {
   for (const button of document.querySelectorAll("[data-os]")) {
     button.setAttribute("aria-pressed", String(button.dataset.os === platform));
   }
-  arch.hidden = platform === "bsd";
+  const android = platform === "android";
+  arch.hidden = android || platform === "bsd";
   const list = $("#packages");
   list.replaceChildren();
-  for (const [suffix, label, description] of formats[platform]) {
-    const name = `markdwn-${platform}-${arch.value}${suffix}`;
+  const packages = android
+    ? [[apk, "Android APK", "ARM64 and x86-64"]]
+    : formats[platform].map(([suffix, label, description]) => [`markdwn-${platform}-${arch.value}${suffix}`, label, description]);
+  for (const [name, label, description] of packages) {
     if (!release.assets.includes(name)) continue;
     const row = document.createElement("div");
     row.className = "package";
@@ -74,7 +80,7 @@ function choose(platform, direct = true) {
     systems[platform] && (os || manual) ? `Download for ${systems[platform]}` : "Download markdwn";
   button.href = download ? download.href : "#downloads";
   button.querySelector("span").textContent = download
-    ? `${label} · ${arch.value === "arm64" ? "ARM64" : "x64"}`
+    ? `${label} · ${android ? "APK" : arch.value === "arm64" ? "ARM64" : "x64"}`
     : label;
   $("#alternatives").hidden = !download;
   $("#requirements").textContent = requirements[platform];
@@ -86,7 +92,7 @@ function choose(platform, direct = true) {
   } else if (!list.childElementCount) {
     $("#requirements").textContent = "No package available for this processor in this release.";
   }
-  $("#command").hidden = !list.childElementCount;
+  $("#command").hidden = android || !list.childElementCount;
   const windows = platform === "windows";
   $("#command h3").textContent = windows ? "Install from PowerShell" : "Install from a terminal";
   $(".shell code").textContent = windows
@@ -113,9 +119,9 @@ $(".shell button").onclick = async () => {
     $("[role=status]").textContent = "Select Copy from your browser menu.";
   }
 };
-choose(os ?? "linux", false);
+choose(os ?? "linux", os === "android");
 $("#chooser").hidden = false;
-if (systems[os]) {
+if (os !== "android" && systems[os]) {
   processor(navigator, os).then((detected) => {
     if (!detected || manual) return;
     arch.value = detected;
